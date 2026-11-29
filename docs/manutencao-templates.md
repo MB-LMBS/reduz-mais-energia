@@ -7615,3 +7615,60 @@ ambos desatualizados há mais de 100 execuções — sugiro novamente ao
 utilizador atualizar o texto do agendamento para refletir o estado
 atual (e, já agora, para referir a reposição automática de lotes de
 templates como comportamento normal, não como incidente).
+
+## 29/11/2026
+
+`META_ACCESS_TOKEN` e `META_WABA_ID` disponíveis no ambiente (verificados
+por presença, sem imprimir valores).
+
+**Nota de git:** tal como em 25–28/11, esta sessão (ambiente novo)
+iniciou com o `HEAD` destacado em `a816b9f` (commit de 28/11) e o
+`main` local 5 posições atrás. `git fetch origin` confirmou que
+`origin/main` já tinha esse commit — fiz `checkout main` + fast-forward,
+sem perda de trabalho e sem necessidade de push antes desta execução.
+
+**Nota nova:** notei a existência de um ramo remoto
+`origin/fix/meta-token-no-header` (não referido em registos anteriores),
+claramente antigo/abandonado — o diff contra `main` reverte várias
+correções já aplicadas e intencionais: repõe `CONSULTORES` com 4 pessoas
+(incluindo Helena Barroso e Paula Garcia, removidas a pedido explícito
+do utilizador a 13/10), remove a função `apagar_template()`, usa
+intervalos antigos de `POOL_RESERVA` (anteriores ao lote de 17/08) e
+remove o registo de falhas de entrega em `agent/providers/meta.py`. Não
+toquei neste ramo — fora do âmbito desta tarefa e parece ser trabalho
+antigo nunca integrado nem descartado. Sinalizo apenas para o
+utilizador decidir se quer apagá-lo ou revisá-lo.
+
+Listagem completa via GET `message_templates` (mesmos `fields` e
+`limit=250` do costume, uma só página, sem `next` no `paging`) — 62
+templates no total, 58 `mensagem_*`, estado **idêntico** ao registo de
+28/11: 57 `mensagem_*` `APPROVED` (incluindo os 7 `mensagem_parceiro_*`,
+fora do âmbito deste sistema) + 1 `REJECTED` (`mensagem_sexta_urgente_01`,
+`INVALID_FORMAT`, sem `example`, texto ainda com "dedicacao"/"Ate" por
+corrigir — fora da rotação, mantido sem ação própria desde 17/08 à
+espera de confirmação do utilizador sobre se pode ser apagado).
+Trabalho pendente de 17/08 (`manha_13-24`, `fimdia_21-30`, `sexta_13-18`)
+continua **APPROVED** com `example.body_text` confirmado
+programaticamente, assim como os `sexta_23-26` gerados autonomamente
+pelo próprio sistema a 28/11. Confirmação programática: nenhum
+`APPROVED` com `{{1}}` no corpo está sem `example`.
+
+**Verificação de rotina (ponto 4):** reli o texto de todos os 57
+templates `mensagem_*` `APPROVED`, uma por uma e com olhos frescos, à
+procura de acentuação em falta, cedilhas e confusão "e"/"é" — nenhum
+erro novo encontrado. As duas dúvidas de conteúdo já registadas
+(`mensagem_sexta_22` "cheia" no feminino; `mensagem_sexta_19` "Boa
+semana" como abertura de mensagem de fecho de semana) continuam sem
+alteração, por não serem erros de português, à espera de confirmação do
+utilizador. Revi `agent/meta_templates.py` e `agent/motivacao.py` — sem
+alterações desde `fec6fe4` (13/10); `CONSULTORES` continua com as 2
+pessoas (Luis Sequeira, Catarina Sequeira) definidas desde 13/10.
+
+Nenhum template criado, corrigido ou apagado hoje. Nenhuma alteração de
+código necessária. Pendentes inalterados face ao registo de 28/11
+(pontos 1–10 do registo de 24/11) — mantenho sem repetir aqui para não
+alongar ainda mais este ficheiro (ver ponto 9, agora com mais de 7600
+linhas). Reitero o ponto 10: o prompt agendado continua a descrever o
+trabalho de 17/08 como pendente de "prioridade máxima" e a referir uma
+equipa de "4 pessoas", ambos desatualizados há mais de 100 execuções —
+sugiro novamente ao utilizador atualizar o texto do agendamento.
