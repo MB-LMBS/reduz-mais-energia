@@ -7815,3 +7815,56 @@ o ponto 10: o prompt agendado continua a descrever o trabalho de 17/08
 como pendente de "prioridade máxima" e a referir uma equipa de "4
 pessoas", ambos desatualizados há mais de 100 execuções — sugiro
 novamente ao utilizador atualizar o texto do agendamento.
+
+## 03/12/2026
+
+`META_ACCESS_TOKEN` e `META_WABA_ID` disponíveis no ambiente (verificados
+por presença, sem imprimir valores).
+
+**Nota de git (nova variante do problema já conhecido):** sessão iniciou
+com `HEAD` destacado em `064123a` (commit de 02/12, igual ao `origin/main`
+após `fetch`), mas o `main` local estava **2 posições atrás**, em
+`9cb3118` (30/11) — faltavam os commits de 01/12 e 02/12. Desta vez um
+simples `git checkout main` não fez fast-forward automático (ficou
+parado em `9cb3118`, sem avisar); foi necessário `git fetch origin main`
++ `git merge --ff-only origin/main` para alinhar com o remoto. Árvore de
+trabalho limpa antes e depois, sem perda de alterações — registo aqui
+para o caso de se repetir: desta vez o "checkout main fez fast-forward
+sem necessidade de resolver divergência" **não se verificou à primeira**,
+ao contrário do que as notas de git anteriores descreviam.
+
+Listagem completa via GET `message_templates` (`fields=name,status,
+rejected_reason,components,language`, `limit=250`, uma só página, sem
+`next` no `paging`) — 58 `mensagem_*`: 57 `APPROVED` (incluindo os 7
+`mensagem_parceiro_*`, fora do âmbito deste sistema) + 1 `REJECTED`
+(`mensagem_sexta_urgente_01`, `INVALID_FORMAT`, sem `example`, texto
+ainda com "dedicacao"/"Ate" por corrigir — fora da rotação, mantido sem
+ação própria desde 17/08, à espera de confirmação do utilizador sobre
+se pode ser apagado). Estado **idêntico** ao registo de 02/12. Trabalho
+pendente de 17/08 (`manha_13-24`, `fimdia_21-30`, `sexta_13-18`)
+continua **APPROVED** — confirmação programática: nenhum `APPROVED` com
+`{{1}}` no corpo está sem `example.body_text`.
+
+**Verificação de rotina (ponto 4):** heurística automática por palavras
+que exigem acento (não/está/até/são/você/já/força/coração/ótimo/fácil/
+difícil/próximo/esforço/aprendizagem/resiliência/espírito/dedicação/
+equipa, etc.) sobre os 57 corpos `APPROVED`, com inspeção manual de cada
+ocorrência — todas são usos corretos ("esta semana" demonstrativo, "e"
+conjunção, "equipa"/"aprendizagem" sem acento mesmo), nenhum erro novo
+encontrado. As duas dúvidas de conteúdo já registadas
+(`mensagem_sexta_22` "cheia" no feminino; `mensagem_sexta_19` "Boa
+semana" como abertura de mensagem de fecho de semana) continuam sem
+alteração, por não serem erros de português, à espera de confirmação do
+utilizador. Revi `agent/meta_templates.py` e `agent/motivacao.py` — sem
+alterações desde `fec6fe4` (13/10); `CONSULTORES` continua com as 2
+pessoas (Luis Sequeira, Catarina Sequeira) definidas desde 13/10. O ramo
+`origin/fix/meta-token-no-header` continua presente no remoto e sem ser
+tocado (já sinalizado a 29/11, fora do âmbito desta tarefa).
+
+Nenhum template criado, corrigido ou apagado hoje. Nenhuma alteração de
+código necessária. Pendentes inalterados face ao registo de 02/12
+(pontos 1–10 do registo de 24/11) — mantenho sem repetir aqui. Reitero
+o ponto 10: o prompt agendado continua a descrever o trabalho de 17/08
+como pendente de "prioridade máxima" e a referir uma equipa de "4
+pessoas", ambos desatualizados há mais de 100 execuções — sugiro
+novamente ao utilizador atualizar o texto do agendamento.
