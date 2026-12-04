@@ -7868,3 +7868,50 @@ o ponto 10: o prompt agendado continua a descrever o trabalho de 17/08
 como pendente de "prioridade máxima" e a referir uma equipa de "4
 pessoas", ambos desatualizados há mais de 100 execuções — sugiro
 novamente ao utilizador atualizar o texto do agendamento.
+
+## 04/12/2026
+
+`META_ACCESS_TOKEN` e `META_WABA_ID` disponíveis no ambiente (verificados
+por presença, sem imprimir valores).
+
+**Nota de git:** sessão iniciou com `main` já sincronizado com
+`origin/main` (`818bfac`, commit de 03/12), sem `HEAD` destacado e sem
+divergência — sem necessidade de `checkout`/fast-forward antes desta
+execução.
+
+Listagem completa via GET `message_templates` (`fields=name,status,
+rejected_reason,components,language`, `limit=250`, uma só página, sem
+`next` no `paging`) — 58 `mensagem_*`: 57 `APPROVED` (incluindo os 7
+`mensagem_parceiro_*`, fora do âmbito deste sistema) + 1 `REJECTED`
+(`mensagem_sexta_urgente_01`, `INVALID_FORMAT`, sem `example`, texto
+ainda com "dedicacao"/"Ate" por corrigir — fora da rotação, mantido sem
+ação própria desde 17/08, à espera de confirmação do utilizador sobre
+se pode ser apagado). Estado **idêntico** ao registo de 03/12. Trabalho
+pendente de 17/08 (`manha_13-24`, `fimdia_21-30`, `sexta_13-18`)
+continua **APPROVED** — confirmação programática: nenhum `APPROVED` com
+`{{1}}` no corpo está sem `example.body_text`.
+
+**Verificação de rotina (ponto 4):** heurística automática por palavras
+que exigem acento (não/está/até/são/você/já/força/coração/ótimo/fácil/
+difícil/próximo/esforço/aprendizagem/resiliência/espírito/dedicação/
+equipa, etc.) sobre os 57 corpos `APPROVED`, com inspeção manual de cada
+ocorrência (7 ocorrências de "esta", todas em `mensagem_sexta_16/17/20/
+22/23` e `mensagem_parceiro_manha_03/04`) — todas são usos corretos do
+demonstrativo "esta semana", nenhum erro novo encontrado. As duas
+dúvidas de conteúdo já registadas (`mensagem_sexta_22` "cheia" no
+feminino; `mensagem_sexta_19` "Boa semana" como abertura de mensagem de
+fecho de semana) continuam sem alteração, por não serem erros de
+português, à espera de confirmação do utilizador. Revi
+`agent/meta_templates.py` e `agent/motivacao.py` — sem alterações desde
+`fec6fe4` (13/10); `CONSULTORES` continua com as 2 pessoas (Luis
+Sequeira, Catarina Sequeira) definidas desde 13/10. O ramo
+`origin/fix/meta-token-no-header` continua presente no remoto e sem ser
+tocado (já sinalizado a 29/11, fora do âmbito desta tarefa).
+
+Nenhum template criado, corrigido ou apagado hoje. Nenhuma alteração de
+código necessária. Pendentes inalterados face ao registo de 03/12
+(pontos 1–10 do registo de 24/11) — mantenho sem repetir aqui. Reitero
+o ponto 10: o prompt agendado continua a descrever o trabalho de 17/08
+como pendente de "prioridade máxima" e a referir uma equipa de "4
+pessoas", ambos desatualizados há mais de 100 execuções — sugiro
+novamente ao utilizador atualizar o texto do agendamento.
