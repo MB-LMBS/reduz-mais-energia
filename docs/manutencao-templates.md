@@ -8264,3 +8264,47 @@ agendado continua a descrever o trabalho de 17/08 como pendente de
 "prioridade máxima" e a referir uma equipa de "4 pessoas", ambos
 desatualizados há mais de 100 execuções — sugiro novamente ao
 utilizador atualizar o texto do agendamento.
+
+## 11/12/2026
+
+`META_ACCESS_TOKEN` e `META_WABA_ID` disponíveis no ambiente (verificados
+por presença, sem imprimir valores). Árvore de trabalho limpa, `main`
+já sincronizado com `origin/main` (`a637d77`, sem fast-forward
+necessário).
+
+Listagem completa via GET `message_templates` (`fields=name,status,
+rejected_reason,components,language`, `limit=250`, uma só página, sem
+`paging.next`) — 62 templates no total, 58 `mensagem_*`: 57 `APPROVED`
++ 1 `REJECTED` (`mensagem_sexta_urgente_01`, `INVALID_FORMAT`, sem
+`example`, fora da rotação, mantido sem ação própria desde 17/08, à
+espera de confirmação do utilizador sobre se pode ser apagado). Estado
+**idêntico** ao registo de 10/12. Trabalho pendente de 17/08
+(`manha_13-24`, `fimdia_21-30`, `sexta_13-18`) continua **APPROVED** —
+confirmação programática sobre os 58 `mensagem_*`: nenhum `APPROVED`
+com `{{1}}` no corpo está sem `example.body_text`; só o
+`sexta_urgente_01` (`REJECTED`, já conhecido) está sem `example`.
+
+**Verificação de rotina (ponto 4):** heurística de acentuação repetida
+sobre os 57 corpos `APPROVED` — mesmas ocorrências de sempre (`esta`
+demonstrativo e `aprendizagem`, ambas grafias corretas, já sinalizadas
+como falsos positivos). Nenhum erro de acentuação novo encontrado. As
+duas dúvidas de conteúdo já registadas (`mensagem_sexta_22` "cheia" no
+feminino; `mensagem_sexta_19` "Boa semana" como abertura de mensagem de
+fecho de semana) continuam sem alteração, à espera de confirmação do
+utilizador.
+
+Revi `agent/meta_templates.py` e `agent/motivacao.py` — confirmado via
+`git log` que nenhum commit toca estes ficheiros desde 20/10/2026;
+conteúdo inalterado. `CONSULTORES` continua com as 2 pessoas (Luis
+Sequeira, Catarina Sequeira).
+
+O ramo `fix/meta-token-no-header` continua presente no remoto
+(`fb4fdfa`, confirmado via `git ls-remote origin`) e sem ser tocado.
+
+Nenhum template criado, corrigido ou apagado hoje. Nenhuma alteração de
+código necessária. Pendentes inalterados face ao registo de 24/11
+(pontos 1–10) — mantenho sem repetir aqui. Reitero o ponto 10: o prompt
+agendado continua a descrever o trabalho de 17/08 como pendente de
+"prioridade máxima" e a referir uma equipa de "4 pessoas", ambos
+desatualizados há mais de 100 execuções — sugiro novamente ao
+utilizador atualizar o texto do agendamento.
