@@ -8308,3 +8308,56 @@ agendado continua a descrever o trabalho de 17/08 como pendente de
 "prioridade máxima" e a referir uma equipa de "4 pessoas", ambos
 desatualizados há mais de 100 execuções — sugiro novamente ao
 utilizador atualizar o texto do agendamento.
+
+## 12/12/2026
+
+**Nota de git:** a sessão começou com `HEAD` destacado numa cópia local
+de `a637d77` (10/12), e o primeiro `git fetch` mostrou `origin/main`
+ainda nesse commit — sugerindo, por um instante, que o registo de
+11/12 (`2f601fb`) nunca tinha sido enviado para o remoto. Um
+`git fetch origin main` explícito confirmou que isso era apenas cache
+local desatualizada: `origin/main` já tinha `2f601fb` desde a execução
+de ontem. Sem perda de trabalho — fiz `git reset --hard origin/main`
+para alinhar o branch local e segui a partir daí.
+
+`META_ACCESS_TOKEN` e `META_WABA_ID` disponíveis no ambiente (verificados
+por presença, sem imprimir valores).
+
+Listagem completa via GET `message_templates` (`fields=name,status,
+rejected_reason,components,language`, `limit=250`, uma só página, sem
+`paging.next`) — 62 templates no total, 58 `mensagem_*`: 57 `APPROVED`
++ 1 `REJECTED` (`mensagem_sexta_urgente_01`, `INVALID_FORMAT`, sem
+`example`, corpo ainda com "dedicacao"/"Ate" por corrigir, fora da
+rotação, mantido sem ação própria desde 17/08, à espera de confirmação
+do utilizador sobre se pode ser apagado). Estado **idêntico** ao
+registo de 11/12. Trabalho pendente de 17/08 (`manha_13-24`,
+`fimdia_21-30`, `sexta_13-18`) continua **APPROVED**. Confirmação
+programática sobre os 58 `mensagem_*`: nenhum `APPROVED` com `{{1}}` no
+corpo está sem `example.body_text`; só o `sexta_urgente_01` (`REJECTED`,
+já conhecido) está sem `example`.
+
+**Verificação de rotina (ponto 4):** li de novo, um por um e com olhos
+frescos, o texto dos 57 corpos `APPROVED` (incluindo os 7
+`mensagem_parceiro_*`). Mesmas ocorrências de sempre — `esta`
+demonstrativo e `aprendizagem`, ambas grafias corretas — sem erro de
+acentuação novo. As duas dúvidas de conteúdo já registadas
+(`mensagem_sexta_22` "cheia" no feminino; `mensagem_sexta_19` "Boa
+semana" como abertura de mensagem de fecho de semana) continuam sem
+alteração, à espera de confirmação do utilizador.
+
+Revi `agent/meta_templates.py` e `agent/motivacao.py` — `git log`
+confirma que o commit mais recente a tocar qualquer um destes
+ficheiros é `21228cb`, de 23/10/2026; conteúdo inalterado desde então.
+`CONSULTORES` continua com as 2 pessoas (Luis Sequeira, Catarina
+Sequeira).
+
+O ramo `fix/meta-token-no-header` continua presente no remoto
+(`fb4fdfa`, confirmado via `git ls-remote origin`) e sem ser tocado.
+
+Nenhum template criado, corrigido ou apagado hoje. Nenhuma alteração de
+código necessária. Pendentes inalterados face ao registo de 24/11
+(pontos 1–10) — mantenho sem repetir aqui. Reitero o ponto 10: o
+prompt agendado continua a descrever o trabalho de 17/08 como pendente
+de "prioridade máxima" e a referir uma equipa de "4 pessoas", ambos
+desatualizados há mais de 110 execuções — sugiro novamente ao
+utilizador atualizar o texto do agendamento.
