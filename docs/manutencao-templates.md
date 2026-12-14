@@ -8419,3 +8419,58 @@ agendado continua a descrever o trabalho de 17/08 como pendente de
 "prioridade máxima" e a referir uma equipa de "4 pessoas", ambos
 desatualizados há mais de 120 execuções — sugiro novamente ao
 utilizador atualizar o texto do agendamento.
+
+## 14/12/2026
+
+`META_ACCESS_TOKEN` e `META_WABA_ID` disponíveis no ambiente (verificados
+por presença, sem imprimir valores).
+
+`HEAD` local e `main` já sincronizados com `origin/main` (`909f0dd`, de
+13/12) desde o início desta execução — sem o padrão intermitente de
+`HEAD` destacado de execuções anteriores; `git status` limpo.
+
+Listagem completa via GET `message_templates` (`fields=name,status,
+rejected_reason,components,language`, `limit=250`, uma só página, sem
+`paging.next`) — 62 templates no total, 58 `mensagem_*`: 57 `APPROVED`
++ 1 `REJECTED` (`mensagem_sexta_urgente_01`, `INVALID_FORMAT`, sem
+`example`, corpo ainda com "dedicacao"/"Ate" por corrigir, fora da
+rotação, mantido sem ação própria desde 17/08, à espera de confirmação
+do utilizador sobre se pode ser apagado). Estado **idêntico** ao
+registo de 13/12. Trabalho pendente de 17/08 (`manha_13-24`,
+`fimdia_21-30`, `sexta_13-18`) continua **APPROVED**. Confirmação
+programática sobre os 58 `mensagem_*`: nenhum `APPROVED` com `{{1}}` no
+corpo está sem `example.body_text`; só o `sexta_urgente_01` (`REJECTED`,
+já conhecido) está sem `example`.
+
+**Verificação de rotina (ponto 4):** reli de novo, um por um e com olhos
+frescos, o texto dos 57 corpos `APPROVED` (incluindo os 7
+`mensagem_parceiro_*`). Nenhum erro de acentuação novo encontrado. As
+duas dúvidas de conteúdo já registadas (`mensagem_sexta_22` "cheia" no
+feminino; `mensagem_sexta_19` "Boa semana" como abertura de mensagem de
+fecho de semana) continuam sem alteração, à espera de confirmação do
+utilizador.
+
+Revi `agent/meta_templates.py` e `agent/motivacao.py` — sem commits
+novos a estes ficheiros desde 25/10; `CONSULTORES` continua com as 2
+pessoas (Luis Sequeira, Catarina Sequeira). Confirmei de novo que
+`meta_templates.py` envia `access_token` na query string nos pedidos
+GET (listagem) e DELETE, mas usa o header `Authorization: Bearer` no
+POST de criação — mesma inconsistência já conhecida, sem relação com o
+bug do `example`.
+
+O ramo `fix/meta-token-no-header` continua presente no remoto
+(`fb4fdfa`, confirmado via `git ls-remote origin`) e sem ser tocado —
+reitero a nota de 29/11: este ramo é antigo/abandonado e o seu diff
+contra `main` reverte correções intencionais (repõe `CONSULTORES` com 4
+pessoas, remove `apagar_template()`, repõe intervalos antigos de
+`POOL_RESERVA`, remove registo de falhas de entrega), pelo que não deve
+ser integrado tal como está; sinalizo apenas para o utilizador decidir
+se quer apagá-lo ou extrair dele só a correção do header `Authorization`.
+
+Nenhum template criado, corrigido ou apagado hoje. Nenhuma alteração de
+código necessária. Pendentes inalterados face ao registo de 24/11
+(pontos 1–10) — mantenho sem repetir aqui. Reitero o ponto 10: o prompt
+agendado continua a descrever o trabalho de 17/08 como pendente de
+"prioridade máxima" e a referir uma equipa de "4 pessoas", ambos
+desatualizados há mais de 130 execuções — sugiro novamente ao
+utilizador atualizar o texto do agendamento.
