@@ -8474,3 +8474,79 @@ agendado continua a descrever o trabalho de 17/08 como pendente de
 "prioridade máxima" e a referir uma equipa de "4 pessoas", ambos
 desatualizados há mais de 130 execuções — sugiro novamente ao
 utilizador atualizar o texto do agendamento.
+
+## 15/12/2026
+
+`META_ACCESS_TOKEN` e `META_WABA_ID` disponíveis no ambiente (verificados
+por presença, sem imprimir valores).
+
+**Nota de git:** `HEAD` começou destacado em `ccb91ef` (commit de 14/12),
+com `main` local uma posição atrás de `origin/main` — mesmo padrão
+intermitente de `HEAD` destacado descrito em várias execuções anteriores
+(aqui por refs remotos desatualizados no início da sessão, não por falta
+de push: `git fetch origin main` confirmou que o remoto já tinha o
+registo de 14/12). `checkout main` + `merge --ff-only` sincronizaram sem
+perda de trabalho e sem necessidade de push antes desta execução.
+
+Listagem completa via GET `message_templates` (`fields=name,status,
+rejected_reason,components,language`, `limit=250`, uma só página, sem
+`paging.next`) — 65 templates no total, 61 `mensagem_*`: 58 `APPROVED`
++ 2 `PENDING` + 1 `REJECTED` (`mensagem_sexta_urgente_01`, `INVALID_FORMAT`,
+sem `example`, já conhecido). Trabalho pendente de 17/08 (`manha_13-24`,
+`fimdia_21-30`, `sexta_13-18`) continua **APPROVED**.
+
+**Novidade (não é ação de manutenção, é a produção a funcionar sozinha):**
+apareceram `mensagem_manha_36` e `mensagem_manha_38`, ambos `PENDING`,
+`language=pt_PT`, com `example.body_text` presente e acentuação correta
+(ex: "Hoje é mais um dia para aprenderes e cresceres"). Não foram criados
+por nenhuma execução desta manutenção (não constam de nenhum registo
+anterior) — são explicados pelo próprio `agent/motivacao.py`: quando o
+ciclo de rotação de um tipo dá a volta completa, `_gerar_e_submeter_novo_lote()`
+pede à IA um novo lote de `NOVAS_MENSAGENS_POR_LOTE = 4` mensagens e
+submete-as sozinho via `criar_template()` (que já inclui o `example`
+corretamente desde a correção de 17/08). Os índices `37` e `39` não
+aparecem na listagem — consistente com o padrão já registado a 17/08 de
+a Meta por vezes recusar por duplicação de conteúdo semelhante
+(`error_subcode 2388024`) quando o lote gerado pela IA produz linhas
+parecidas com templates existentes; sem impacto, o lote teve pelo menos
+uma mensagem aceite. Nenhuma ação necessária — ambos ficam para
+confirmação de estado numa próxima execução.
+
+Confirmação programática sobre os 61 `mensagem_*`: nenhum `APPROVED`
+com `{{1}}` no corpo está sem `example.body_text`; só o
+`sexta_urgente_01` (`REJECTED`, já conhecido) está sem `example`.
+
+**Verificação de rotina (ponto 4):** reli de novo, um por um e com olhos
+frescos, o texto dos 58 corpos `APPROVED` (incluindo os 7
+`mensagem_parceiro_*`). Nenhum erro de acentuação novo encontrado. As
+duas dúvidas de conteúdo já registadas (`mensagem_sexta_22` "cheia" no
+feminino; `mensagem_sexta_19` "Boa semana" como abertura de mensagem de
+fecho de semana) continuam sem alteração, à espera de confirmação do
+utilizador.
+
+Revi `agent/meta_templates.py` e `agent/motivacao.py` — sem commits
+novos a estes ficheiros desde 26/10; `CONSULTORES` continua com as 2
+pessoas (Luis Sequeira, Catarina Sequeira). Confirmei de novo que
+`meta_templates.py` envia `access_token` na query string nos pedidos
+GET (listagem) e DELETE, mas usa o header `Authorization: Bearer` no
+POST de criação — mesma inconsistência já conhecida, sem relação com o
+bug do `example`.
+
+O ramo `fix/meta-token-no-header` continua presente no remoto
+(`fb4fdfa`, confirmado via `git ls-remote origin`) e sem ser tocado —
+reitero a nota de 29/11: este ramo é antigo/abandonado e o seu diff
+contra `main` reverte correções intencionais (repõe `CONSULTORES` com 4
+pessoas, remove `apagar_template()`, repõe intervalos antigos de
+`POOL_RESERVA`, remove registo de falhas de entrega), pelo que não deve
+ser integrado tal como está; sinalizo apenas para o utilizador decidir
+se quer apagá-lo ou extrair dele só a correção do header `Authorization`.
+
+Nenhum template criado, corrigido ou apagado hoje por esta manutenção
+(os dois `PENDING` novos foram gerados pela própria produção, não por
+este processo — ver nota acima). Nenhuma alteração de código necessária.
+Pendentes inalterados face ao registo de 24/11 (pontos 1–10) — mantenho
+sem repetir aqui. Reitero o ponto 10: o prompt agendado continua a
+descrever o trabalho de 17/08 como pendente de "prioridade máxima" e a
+referir uma equipa de "4 pessoas", ambos desatualizados há mais de 130
+execuções — sugiro novamente ao utilizador atualizar o texto do
+agendamento.
