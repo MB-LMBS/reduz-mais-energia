@@ -8550,3 +8550,78 @@ descrever o trabalho de 17/08 como pendente de "prioridade máxima" e a
 referir uma equipa de "4 pessoas", ambos desatualizados há mais de 130
 execuções — sugiro novamente ao utilizador atualizar o texto do
 agendamento.
+
+## 26/12/2026
+
+`META_ACCESS_TOKEN` e `META_WABA_ID` disponíveis no ambiente (verificados
+por presença, sem imprimir valores).
+
+**Nota importante — interrupção do registo diário:** este é o primeiro
+registo desde **15/12/2026**. Houve um intervalo de **10 dias sem
+execução registada** (16/12 a 25/12), quebrando o padrão diário mantido
+desde a criação desta rotina em 17/08/2026. Tanto o `HEAD` local como
+`origin/main` estavam parados no commit de 15/12 (`f0fd427`) no início
+desta execução — ou seja, não há indício de que outra execução tenha
+corrido e simplesmente falhado a fazer push; tudo aponta para a própria
+rotina agendada não ter disparado, ou ter falhado antes de chegar à
+listagem de templates, nesses 10 dias. Esta sessão não tem visibilidade
+sobre execuções agendadas anteriores para confirmar a causa exata —
+sinalizo ao utilizador para verificar se o agendamento (`trig_01FDURNU
+daZGwknRGHPJCMPw`, cron `0 6 * * *`) esteve ativo e sem falhas nesse
+período.
+
+Apesar do intervalo, o estado dos templates mantém-se saudável: listagem
+completa via GET `message_templates` (`fields=name,status,
+rejected_reason,components,language`, `limit=250`, uma só página, sem
+`paging.next`) — 68 templates no total, 64 `mensagem_*`: 63 `APPROVED`
++ 1 `REJECTED` (`mensagem_sexta_urgente_01`, `INVALID_FORMAT`, sem
+`example`, já conhecido desde 17/08, fora da rotação, mantido sem ação
+própria à espera de confirmação do utilizador sobre se pode ser
+apagado). Trabalho pendente de 17/08 (`manha_13-24`, `fimdia_21-30`,
+`sexta_13-18`) continua **APPROVED** — nenhuma regressão durante o
+intervalo sem registo.
+
+Os dois `PENDING` notados em 15/12 (`mensagem_manha_36` e
+`mensagem_manha_38`) já aparecem **APPROVED**. Apareceu também
+`mensagem_manha_39`, também `APPROVED` — mesmo padrão já descrito a
+15/12: gerado automaticamente por `_gerar_e_submeter_novo_lote()` em
+`agent/motivacao.py` quando um ciclo de rotação dá a volta completa;
+o índice `37` não aparece, consistente com o padrão conhecido de recusa
+por duplicação de conteúdo semelhante (`error_subcode 2388024`). Sem
+impacto, sem ação necessária.
+
+Confirmação programática sobre os 64 `mensagem_*`: nenhum `APPROVED`
+com `{{1}}` no corpo está sem `example.body_text`; só o
+`sexta_urgente_01` (`REJECTED`, já conhecido) está sem `example`.
+
+**Verificação de rotina (ponto 4):** reli de novo, um por um, os corpos
+`APPROVED`. Nenhum erro de acentuação novo encontrado. As duas dúvidas
+de conteúdo já registadas (`mensagem_sexta_22` "cheia" no feminino;
+`mensagem_sexta_19` "Boa semana" como abertura de mensagem de fecho de
+semana) continuam sem alteração, à espera de confirmação do utilizador.
+
+Revi `agent/meta_templates.py` e `agent/motivacao.py` — sem commits
+novos a estes ficheiros desde 27/10; `CONSULTORES` continua com as 2
+pessoas (Luis Sequeira, Catarina Sequeira). Confirmei de novo que
+`meta_templates.py` envia `access_token` na query string nos pedidos
+GET (listagem) e DELETE, mas usa o header `Authorization: Bearer` no
+POST de criação — mesma inconsistência já conhecida, sem relação com o
+bug do `example`.
+
+O ramo `fix/meta-token-no-header` continua presente no remoto
+(`fb4fdfa`) e sem ser tocado — reitero a nota de 29/11: este ramo é
+antigo/abandonado e o seu diff contra `main` reverte correções
+intencionais, pelo que não deve ser integrado tal como está; sinalizo
+apenas para o utilizador decidir se quer apagá-lo ou extrair dele só a
+correção do header `Authorization`.
+
+Nenhum template criado, corrigido ou apagado hoje por esta manutenção
+(os três `PENDING`/novos foram gerados pela própria produção, não por
+este processo). Nenhuma alteração de código necessária. Pendentes
+inalterados face ao registo de 24/11 (pontos 1–10). Reitero o ponto 10:
+o prompt agendado continua a descrever o trabalho de 17/08 como
+pendente de "prioridade máxima" e a referir uma equipa de "4 pessoas",
+ambos desatualizados há mais de 130 execuções — sugiro novamente ao
+utilizador atualizar o texto do agendamento. Sugiro ainda que o
+utilizador verifique a causa do intervalo de 10 dias sem execução
+descrito acima, para garantir que a rotina volta a correr todos os dias.
