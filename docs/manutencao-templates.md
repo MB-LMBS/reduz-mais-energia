@@ -8997,3 +8997,64 @@ há mais de 150 execuções diárias consecutivas sem qualquer alteração de
 estado — sugiro novamente ao utilizador atualizar o texto do agendamento
 ou reduzir a frequência desta rotina, já que há mais de um mês sem nada
 de novo a fazer ou a reportar.
+
+## 02/01/2027
+
+`META_ACCESS_TOKEN` e `META_WABA_ID` disponíveis no ambiente (verificados
+por presença, sem imprimir valores); `META_WABA_ID` confirmado igual ao
+esperado (`938845895918752`). `HEAD` local esteve destacado em `5a67f64`
+(commit de 01/01) no início desta execução, com a branch `main` local
+parada em `b0c1b3c` — fiz `git checkout main` + fast-forward para
+`origin/main` (`5a67f64`) antes de prosseguir, mesmo padrão intermitente
+já visto noutras execuções.
+
+Listagem completa via GET `message_templates` (`fields=name,status,
+rejected_reason,components,language`, `limit=250`, uma só página, sem
+`paging.next`) — 68 templates no total, 64 `mensagem_*`: 63 `APPROVED` +
+1 `REJECTED` (`mensagem_sexta_urgente_01`, `INVALID_FORMAT`, sem
+`example`, fora da rotação, mesmo estado desde 17/08/2026, à espera de
+confirmação do utilizador sobre se pode ser apagado). Estado **idêntico,
+nome a nome e estado a estado, ao registo de 01/01** — nenhum template
+novo, corrigido ou apagado hoje.
+
+Trabalho pendente de 17/08/2026 (`manha_13-24`, `fimdia_21-30`,
+`sexta_13-18`) continua **APPROVED**, confirmado programaticamente:
+nenhum `APPROVED` com `{{1}}` no corpo está sem `example.body_text`; só
+o `sexta_urgente_01` (`REJECTED`, já conhecido) está sem `example`.
+`mensagem_fimdia_32` e `mensagem_parceiro_fimdia_02` continuam em falta
+(gaps antigos e inofensivos, ver registos de 17/09 e 14/10/2026).
+
+**Verificação de rotina (ponto 4):** conjunto de templates idêntico ao
+de ontem — não repeti a leitura linha a linha dos 63 corpos `APPROVED`
+hoje (feita com olhos frescos em 28/12, sem texto novo desde então). As
+duas dúvidas de conteúdo já registadas continuam por confirmar pelo
+utilizador: `mensagem_sexta_22` ("cheia" no feminino, destinatários de
+ambos os géneros) e `mensagem_sexta_19` ("Boa semana" como abertura de
+mensagem de fecho de semana).
+
+`agent/meta_templates.py` e `agent/motivacao.py` sem alterações desde a
+última revisão; `CONSULTORES` continua com as 2 pessoas (Luis Sequeira,
+Catarina Sequeira). Inconsistência já conhecida confirmada de novo (sem
+relação com o bug do `example`): `meta_templates.py` envia
+`access_token` na query string nos pedidos GET/DELETE, mas usa o header
+`Authorization: Bearer` no POST de criação.
+
+O ramo `fix/meta-token-no-header` continua no remoto (`fb4fdfa`,
+confirmado via `git ls-remote origin`) e por tocar — reitero a nota de
+29/11/2026: o diff deste ramo contra `main` reverte correções
+intencionais (repõe `CONSULTORES` com 4 pessoas, remove
+`apagar_template()`, repõe intervalos antigos de `POOL_RESERVA`, remove
+registo de falhas de entrega), pelo que não deve ser integrado tal como
+está; sinalizo apenas para o utilizador decidir se quer apagá-lo ou
+extrair dele só a correção do header `Authorization`.
+
+Nenhum template criado, corrigido ou apagado hoje por esta manutenção.
+Nenhuma alteração de código necessária. Pendentes inalterados face ao
+registo de 24/11/2026 (pontos 1–10) — mantenho sem repetir aqui.
+Reitero mais uma vez o ponto 10: o prompt agendado descreve o trabalho
+de 17/08/2026 como pendente de "prioridade máxima" e refere uma equipa
+de "4 pessoas" (a equipa real tem 2, `CONSULTORES`), ambos desatualizados
+há mais de 150 execuções diárias consecutivas sem qualquer alteração de
+estado — sugiro mais uma vez ao utilizador atualizar o texto do
+agendamento ou reduzir a frequência desta rotina, já que há mais de um
+mês sem nada de novo a fazer ou a reportar.
